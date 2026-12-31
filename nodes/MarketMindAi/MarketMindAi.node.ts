@@ -11,6 +11,8 @@ export class MarketMindAi implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'MarketMind AI',
 		name: 'marketMindAi',
+		icon: 'file:marketmind.svg',
+		usableAsTool: true,
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',

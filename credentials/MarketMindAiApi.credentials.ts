@@ -2,6 +2,7 @@ import type {
 	IAuthenticateGeneric,
 	ICredentialTestRequest,
 	ICredentialType,
+	Icon,
 	INodeProperties,
 } from 'n8n-workflow';
 
@@ -12,6 +13,8 @@ export interface MarketMindAiCredentials {
 
 export class MarketMindAiApi implements ICredentialType {
 	name = 'marketMindAiApi';
+
+	icon: Icon = 'file:marketmind.svg';
 
 	displayName = 'MarketMind AI API';
 
