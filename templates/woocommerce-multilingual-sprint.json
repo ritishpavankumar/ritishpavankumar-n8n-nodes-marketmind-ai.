@@ -1,0 +1,91 @@
+{
+  "name": "WooCommerce Product -> MarketMind AI Multilingual Sprint",
+  "nodes": [
+    {
+      "parameters": {
+        "event": "product.created"
+      },
+      "id": "c1b2c3d4-0003-4000-8000-000000000001",
+      "name": "WooCommerce Trigger",
+      "type": "n8n-nodes-base.wooCommerceTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "brandExtract",
+        "url": "={{$json.permalink}}"
+      },
+      "id": "c1b2c3d4-0003-4000-8000-000000000002",
+      "name": "Extract Product Context",
+      "type": "n8n-nodes-marketmind-ai.marketMindAi",
+      "typeVersion": 1,
+      "position": [
+        480,
+        300
+      ],
+      "credentials": {
+        "marketMindAiApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "MarketMind AI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sprintGenerate",
+        "deltaNote": "=New WooCommerce product launch: {{$node['WooCommerce Trigger'].json.name}} ({{$node['WooCommerce Trigger'].json.price || ''}}). {{$node['WooCommerce Trigger'].json.short_description || ''}} URL: {{$node['WooCommerce Trigger'].json.permalink}}"
+      },
+      "id": "c1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Generate Multilingual Sprint",
+      "type": "n8n-nodes-marketmind-ai.marketMindAi",
+      "typeVersion": 1,
+      "position": [
+        740,
+        300
+      ],
+      "credentials": {
+        "marketMindAiApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "MarketMind AI API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "WooCommerce Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract Product Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Product Context": {
+      "main": [
+        [
+          {
+            "node": "Generate Multilingual Sprint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    "marketmind-ai",
+    "woocommerce",
+    "multilingual"
+  ]
+}

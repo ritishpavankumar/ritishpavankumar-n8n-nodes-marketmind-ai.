@@ -1,0 +1,96 @@
+{
+  "name": "GitHub Release -> MarketMind AI 7-Day Sprint",
+  "nodes": [
+    {
+      "parameters": {
+        "owner": "your-org",
+        "repository": "your-repo",
+        "events": [
+          "release"
+        ]
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "GitHub Release Trigger",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.action}}",
+              "operation": "equals",
+              "value2": "published"
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Only Published Releases",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sprintGenerate",
+        "deltaNote": "=Release {{$json.release.tag_name}} ({{$json.release.name || 'New Release'}}): {{$json.release.body || 'Check out the latest release updates.'}} — {{$json.release.html_url}}"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "MarketMind AI",
+      "type": "n8n-nodes-marketmind-ai.marketMindAi",
+      "typeVersion": 1,
+      "position": [
+        700,
+        280
+      ],
+      "credentials": {
+        "marketMindAiApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "MarketMind AI API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "GitHub Release Trigger": {
+      "main": [
+        [
+          {
+            "node": "Only Published Releases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Published Releases": {
+      "main": [
+        [
+          {
+            "node": "MarketMind AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    "marketmind-ai",
+    "github",
+    "launch-sprint"
+  ]
+}

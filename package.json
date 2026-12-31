@@ -1,0 +1,42 @@
+{
+    "name":  "n8n-nodes-marketmind-ai",
+    "version":  "1.0.1",
+    "description":  "n8n community node for the MarketMind AI Headless Distribution API (Brand Extract, Sprint Generate, Dispatch Schedule).",
+    "keywords":  [
+                     "n8n-community-node-package",
+                     "marketmind",
+                     "linkedin",
+                     "bluesky",
+                     "telegram",
+                     "automation"
+                 ],
+    "license":  "MIT",
+    "homepage":  "https://marketmindhq.pages.dev",
+    "author":  {
+                   "name":  "MarketMind AI",
+                   "url":  "https://marketmindhq.pages.dev"
+               },
+    "main":  "index.js",
+    "scripts":  {
+                    "build":  "tsc"
+                },
+    "files":  [
+                  "dist"
+              ],
+    "n8n":  {
+                "n8nNodesApiVersion":  1,
+                "credentials":  [
+                                    "dist/credentials/MarketMindAiApi.credentials.js"
+                                ],
+                "nodes":  [
+                              "dist/nodes/MarketMindAi/MarketMindAi.node.js"
+                          ]
+            },
+    "devDependencies":  {
+                            "typescript":  "^5.7.2"
+                        },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/ritishpavankumar/ritishpavankumar-n8n-nodes-marketmind-ai..git"
+                   }
+}

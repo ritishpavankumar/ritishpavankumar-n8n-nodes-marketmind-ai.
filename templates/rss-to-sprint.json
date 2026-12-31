@@ -1,0 +1,67 @@
+{
+  "name": "RSS Feed Item -> MarketMind AI 7-Day Sprint",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "feedUrl": "https://example.com/blog/rss.xml"
+      },
+      "id": "b1b2c3d4-0002-4000-8000-000000000001",
+      "name": "RSS Feed Read Trigger",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sprintGenerate",
+        "deltaNote": "=New post: {{$json.title}}. {{$json.contentSnippet || $json.summary || ''}} Read more: {{$json.link}}"
+      },
+      "id": "b1b2c3d4-0002-4000-8000-000000000002",
+      "name": "MarketMind AI",
+      "type": "n8n-nodes-marketmind-ai.marketMindAi",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "credentials": {
+        "marketMindAiApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "MarketMind AI API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "RSS Feed Read Trigger": {
+      "main": [
+        [
+          {
+            "node": "MarketMind AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    "marketmind-ai",
+    "rss",
+    "content-distribution"
+  ]
+}
