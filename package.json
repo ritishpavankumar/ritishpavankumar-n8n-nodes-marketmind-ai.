@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-marketmind-ai",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "n8n community node for the MarketMind AI Headless Distribution API (Brand Extract, Sprint Generate, Dispatch Schedule).",
   "keywords": [
     "n8n-community-node-package",
@@ -12,7 +12,11 @@
   ],
   "license": "MIT",
   "homepage": "https://marketmindhq.pages.dev",
-  "author": "Ritish Pavan Kumar <messiritish8@gmail.com>",
+  "author": {
+    "name": "Ritish Pavan Kumar",
+    "email": "messiritish8@gmail.com",
+    "url": "https://marketmindhq.pages.dev"
+  },
   "main": "index.js",
   "scripts": {
     "build": "tsc"
@@ -29,7 +33,11 @@
       "dist/nodes/MarketMindAi/MarketMindAi.node.js"
     ]
   },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
   "devDependencies": {
+    "n8n-workflow": "*",
     "typescript": "^5.7.2"
   },
   "repository": {
